@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-loop-noren
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.itonamiloopnoren.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-loop-noren")
+  (:iri-base "https://itonami.cloud/ns/itonami-loop-noren#")
+
+  (class :itonami-loop-noren/Prospect
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-loop-noren/DomainGovernedArtifact])
+    (:primary-key :itonami-loop-noren/entityId)
+    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/storefrontUrl :itonami-loop-noren/operatorName :itonami-loop-noren/businessType :itonami-loop-noren/declaredAt :itonami-loop-noren/active])
+    (:invariant "A Prospect must be manually declared; no automated scoring or eligibility judgment is permitted within this repository.")
+    (:meaning "Human-declared prospective operator entering the pipeline"))
+
+  (class :itonami-loop-noren/Area
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-loop-noren/DomainGovernedArtifact])
+    (:primary-key :itonami-loop-noren/entityId)
+    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/areaCode :itonami-loop-noren/areaName :itonami-loop-noren/walkOrder :itonami-loop-noren/active])
+    (:invariant "Each CorpusReceipt must carry a valid SHA-256 digest matching the stored raw bytes; no receipt may be fabricated or duplicated.")
+    (:meaning "Single-read event with cryptographic hash verification"))
+
+  (class :itonami-loop-noren/Source
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-loop-noren/DomainGovernedArtifact])
+    (:primary-key :itonami-loop-noren/entityId)
+    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/sourceType :itonami-loop-noren/sourceUrl :itonami-loop-noren/reliability :itonami-loop-noren/active])
+    (:invariant "JournalEntry records are append-only; once written, entries are immutable and may never be modified or deleted.")
+    (:meaning "Immutable append-only decision log"))
+
+  (class :itonami-loop-noren/CorpusReceipt
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-loop-noren/DomainGovernedArtifact])
+    (:primary-key :itonami-loop-noren/entityId)
+    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/rawPath :itonami-loop-noren/sha256 :itonami-loop-noren/byteCount :itonami-loop-noren/fetchedAt :itonami-loop-noren/corpusDate])
+    (:invariant "A Suppression marked permanent cannot be removed or overridden; suppression is never auto-generated.")
+    (:meaning "Permanent outreach block"))
+
+  (class :itonami-loop-noren/JournalEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-loop-noren/DomainGovernedArtifact])
+    (:primary-key :itonami-loop-noren/entityId)
+    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/decisionType :itonami-loop-noren/journalDate :itonami-loop-noren/recordedAt :itonami-loop-noren/immutable])
+    (:invariant "No objectType in this ontology may contain scoring logic, eligibility rules, or prescription truth; all such decisions are delegated to koto")
+    (:meaning "Enforcement that domain truth lives outside this repository"))
+
+  (class :itonami-loop-noren/Suppression
+    (:extends [:kotoba/Resource])
+    (:implements [:itonami-loop-noren/DomainGovernedArtifact])
+    (:primary-key :itonami-loop-noren/entityId)
+    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/suppressedUrl :itonami-loop-noren/reason :itonami-loop-noren/suppressedAt :itonami-loop-noren/permanent])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A permanent suppression record preventing a specific operator or URL from receiving further outreach."))
+
+  (relation :itonami-loop-noren/areaContainsProspect
+    (:from :itonami-loop-noren/Area)
+    (:to :itonami-loop-noren/Prospect)
+    (:foreign-key :itonami-loop-noren/entityId))
+
+  (relation :itonami-loop-noren/sourceYieldsProspect
+    (:from :itonami-loop-noren/Source)
+    (:to :itonami-loop-noren/Prospect)
+    (:foreign-key :itonami-loop-noren/entityId))
+
+  (relation :itonami-loop-noren/prospectHasReceipt
+    (:from :itonami-loop-noren/Prospect)
+    (:to :itonami-loop-noren/CorpusReceipt)
+    (:foreign-key :itonami-loop-noren/entityId))
+
+  (relation :itonami-loop-noren/receiptProducesEntry
+    (:from :itonami-loop-noren/CorpusReceipt)
+    (:to :itonami-loop-noren/JournalEntry)
+    (:foreign-key :itonami-loop-noren/entityId))
+
+  (relation :itonami-loop-noren/prospectSubjectToSuppression
+    (:from :itonami-loop-noren/Prospect)
+    (:to :itonami-loop-noren/Suppression)
+    (:foreign-key :itonami-loop-noren/entityId))
+
+  (action :itonami-loop-noren/declare-prospect
+    (:target :itonami-loop-noren/Prospect)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Manually declare a new prospective operator with storefront URL and business type."))
+
+  (action :itonami-loop-noren/record-corpus-receipt
+    (:target :itonami-loop-noren/CorpusReceipt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Record a single corpus read event with raw path, SHA-256 hash, and byte count."))
+
+  (action :itonami-loop-noren/append-journal-entry
+    (:target :itonami-loop-noren/JournalEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append an immutable decision fact to the journal for the given date."))
+
+  (action :itonami-loop-noren/apply-suppression
+    (:target :itonami-loop-noren/Suppression)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Apply a permanent suppression to a storefront URL, preventing further outreach."))
+
+  (action :itonami-loop-noren/activate-area
+    (:target :itonami-loop-noren/Area)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Enable or disable a geographic area in the discover walk sequence."))
+
+)
