@@ -3,7 +3,7 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
 import type { Area } from './Area.js';
 import type { Source } from './Source.js';
-import type { CorpusReceipt } from './CorpusReceipt.js';
+import type { JournalEntry } from './JournalEntry.js';
 import type { Suppression } from './Suppression.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -20,22 +20,25 @@ import type {
 
 export namespace Prospect {
   export type PropertyKeys =
-    | 'active'
-    | 'businessType'
+    | 'areaRef'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'declaredAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
+    | 'isSuppressed'
+    | 'ontologyVerificationState'
     | 'operatorName'
-    | 'storefrontUrl'
+    | 'repositoryAnchorId'
+    | 'sourceRef'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
     readonly area: $SingleLinkAccessor<Area>;
-    readonly receipts: CorpusReceipt.ObjectSet;
+    readonly journalEntries: JournalEntry.ObjectSet;
     readonly source: $SingleLinkAccessor<Source>;
     readonly suppressions: Suppression.ObjectSet;
   }
@@ -44,15 +47,15 @@ export namespace Prospect {
     /**
      *   property status: active
      *
-     *   display name: 'Active'
+     *   display name: 'AreaRef'
      */
-    readonly active: $PropType['boolean'] | undefined;
+    readonly areaRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'BusinessType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly businessType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -92,15 +95,33 @@ export namespace Prospect {
     /**
      *   property status: active
      *
+     *   display name: 'IsSuppressed'
+     */
+    readonly isSuppressed: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'OperatorName'
      */
     readonly operatorName: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StorefrontUrl'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly storefrontUrl: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SourceRef'
+     */
+    readonly sourceRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -143,8 +164,8 @@ export interface Prospect extends $ObjectTypeDefinition {
     strictProps: Prospect.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Prospect';
-    description: 'A manually declared prospective operator (food-service or e-commerce) whose public storefront is subject to measurement and prescription.';
-    displayName: '見込み事業者';
+    description: 'A single prospective operator (restaurant, EC shop, etc.) declared by a human for evaluation by the noren governor.';
+    displayName: 'Prospect';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -152,14 +173,14 @@ export interface Prospect extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       area: $ObjectMetadata.Link<Area, false>;
-      receipts: $ObjectMetadata.Link<CorpusReceipt, true>;
+      journalEntries: $ObjectMetadata.Link<JournalEntry, true>;
       source: $ObjectMetadata.Link<Source, false>;
       suppressions: $ObjectMetadata.Link<Suppression, true>;
     };
@@ -170,15 +191,15 @@ export interface Prospect extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Active'
+       *   display name: 'AreaRef'
        */
-      active: $PropertyDef<'boolean', 'nullable', 'single'>;
+      areaRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'BusinessType'
+       *   display name: 'CanonicalTargetId'
        */
-      businessType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,15 +239,33 @@ export interface Prospect extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'IsSuppressed'
+       */
+      isSuppressed: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'OperatorName'
        */
       operatorName: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StorefrontUrl'
+       *   display name: 'RepositoryAnchorId'
        */
-      storefrontUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SourceRef'
+       */
+      sourceRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

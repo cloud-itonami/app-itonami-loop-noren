@@ -17,8 +17,8 @@ export namespace recordCorpusReceipt {
       nullable: false;
       type: 'integer';
     };
-    corpusDate: {
-      displayName: 'CorpusDate';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
       nullable: true;
       type: 'string';
@@ -47,16 +47,22 @@ export namespace recordCorpusReceipt {
       nullable: false;
       type: 'string';
     };
-    fetchedAt: {
-      displayName: 'FetchedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
     governanceStatus: {
       displayName: 'GovernanceStatus';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    isVerified: {
+      displayName: 'IsVerified';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     rawPath: {
@@ -65,8 +71,20 @@ export namespace recordCorpusReceipt {
       nullable: false;
       type: 'string';
     };
-    sha256: {
-      displayName: 'Sha256';
+    receiptDate: {
+      displayName: 'ReceiptDate';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sha256Digest: {
+      displayName: 'Sha256Digest';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +104,12 @@ export namespace recordCorpusReceipt {
   };
 
   /**
-   * Record a single corpus read event with raw path, SHA-256 hash, and byte count.
+   * Log a single corpus read event with path, SHA-256 digest, and byte count.
    */
   export interface Params {
     readonly byteCount: ActionParam.PrimitiveType<'integer'>;
 
-    readonly corpusDate?: ActionParam.PrimitiveType<'string'> | null;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -101,13 +119,19 @@ export namespace recordCorpusReceipt {
 
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
-    readonly fetchedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
-
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
+
+    readonly isVerified?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly rawPath: ActionParam.PrimitiveType<'string'>;
 
-    readonly sha256: ActionParam.PrimitiveType<'string'>;
+    readonly receiptDate?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sha256Digest: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace recordCorpusReceipt {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Record a single corpus read event with raw path, SHA-256 hash, and byte count.
+     * Log a single corpus read event with path, SHA-256 digest, and byte count.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: recordCorpusReceipt.Params,
@@ -132,30 +156,33 @@ export namespace recordCorpusReceipt {
 }
 
 /**
- * Record a single corpus read event with raw path, SHA-256 hash, and byte count.
+ * Log a single corpus read event with path, SHA-256 digest, and byte count.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
  * @param {ActionParam.PrimitiveType<"integer">} byteCount
- * @param {ActionParam.PrimitiveType<"string">} [corpusDate]
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
- * @param {ActionParam.PrimitiveType<"timestamp">} [fetchedAt]
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isVerified]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} rawPath
- * @param {ActionParam.PrimitiveType<"string">} sha256
+ * @param {ActionParam.PrimitiveType<"timestamp">} [receiptDate]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sha256Digest
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface recordCorpusReceipt extends ActionDefinition<recordCorpusReceipt.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'recordCorpusReceipt';
-    description: 'Record a single corpus read event with raw path, SHA-256 hash, and byte count.';
-    displayName: '証憑記録';
+    description: 'Log a single corpus read event with path, SHA-256 digest, and byte count.';
+    displayName: 'Record Corpus Receipt';
     modifiedEntities: {
       CorpusReceipt: {
         created: true;

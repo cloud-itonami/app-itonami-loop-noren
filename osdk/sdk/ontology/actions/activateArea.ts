@@ -11,22 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace activateArea {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    active: {
-      displayName: 'Active';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
     areaCode: {
       displayName: 'AreaCode';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    areaName: {
-      displayName: 'AreaName';
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
       multiplicity: false;
-      nullable: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -34,6 +28,18 @@ export namespace activateArea {
       multiplicity: false;
       nullable: false;
       type: 'timestamp';
+    };
+    declaredAt: {
+      displayName: 'DeclaredAt';
+      multiplicity: false;
+      nullable: true;
+      type: 'timestamp';
+    };
+    displayName: {
+      displayName: 'DisplayName';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     egressPermitted: {
       displayName: 'EgressPermitted';
@@ -59,6 +65,24 @@ export namespace activateArea {
       nullable: false;
       type: 'string';
     };
+    isActive: {
+      displayName: 'IsActive';
+      multiplicity: false;
+      nullable: false;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     updatedAt: {
       displayName: 'UpdatedAt';
       multiplicity: false;
@@ -71,25 +95,21 @@ export namespace activateArea {
       nullable: false;
       type: 'string';
     };
-    walkOrder: {
-      displayName: 'WalkOrder';
-      multiplicity: false;
-      nullable: false;
-      type: 'integer';
-    };
   };
 
   /**
-   * Enable or disable a geographic area in the discover walk sequence.
+   * Set an Area to active status so the discover loop begins walking it for prospects.
    */
   export interface Params {
-    readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
-
     readonly areaCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly areaName: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
+
+    readonly declaredAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+
+    readonly displayName: ActionParam.PrimitiveType<'string'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
 
@@ -99,17 +119,21 @@ export namespace activateArea {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isActive: ActionParam.PrimitiveType<'boolean'>;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly walkOrder: ActionParam.PrimitiveType<'integer'>;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Enable or disable a geographic area in the discover walk sequence.
+     * Set an Area to active status so the discover loop begins walking it for prospects.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: activateArea.Params,
@@ -124,29 +148,32 @@ export namespace activateArea {
 }
 
 /**
- * Enable or disable a geographic area in the discover walk sequence.
+ * Set an Area to active status so the discover loop begins walking it for prospects.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [active]
  * @param {ActionParam.PrimitiveType<"string">} areaCode
- * @param {ActionParam.PrimitiveType<"string">} areaName
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
+ * @param {ActionParam.PrimitiveType<"timestamp">} [declaredAt]
+ * @param {ActionParam.PrimitiveType<"string">} displayName
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} isActive
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"integer">} walkOrder
  */
 export interface activateArea extends ActionDefinition<activateArea.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'activateArea';
-    description: 'Enable or disable a geographic area in the discover walk sequence.';
-    displayName: '区画有効化';
+    description: 'Set an Area to active status so the discover loop begins walking it for prospects.';
+    displayName: 'Activate Area';
     modifiedEntities: {
       Area: {
         created: true;

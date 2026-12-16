@@ -2,8 +2,8 @@
   "actionTypes": {
     "activate-area": {
       "apiName": "activate-area",
-      "description": "Enable or disable a geographic area in the discover walk sequence.",
-      "displayName": "区画有効化",
+      "description": "Set an Area to active status so the discover loop begins walking it for prospects.",
+      "displayName": "Activate Area",
       "operations": [
         {
           "objectTypeApiName": "Area",
@@ -11,15 +11,6 @@
         }
       ],
       "parameters": {
-        "active": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Active",
-          "required": false,
-          "typeClasses": []
-        },
         "areaCode": {
           "dataType": {
             "type": "string"
@@ -29,13 +20,13 @@
           "required": true,
           "typeClasses": []
         },
-        "areaName": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "AreaName",
-          "required": true,
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -44,6 +35,24 @@
           },
           "description": "",
           "displayName": "CreatedAt",
+          "required": true,
+          "typeClasses": []
+        },
+        "declaredAt": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "DeclaredAt",
+          "required": false,
+          "typeClasses": []
+        },
+        "displayName": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "DisplayName",
           "required": true,
           "typeClasses": []
         },
@@ -127,6 +136,33 @@
             }
           }
         },
+        "isActive": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsActive",
+          "required": true,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "updatedAt": {
           "dataType": {
             "type": "timestamp"
@@ -144,15 +180,6 @@
           "displayName": "ValidationDigest",
           "required": true,
           "typeClasses": []
-        },
-        "walkOrder": {
-          "dataType": {
-            "type": "integer"
-          },
-          "description": "",
-          "displayName": "WalkOrder",
-          "required": true,
-          "typeClasses": []
         }
       },
       "rid": "ri.action.activate-area",
@@ -160,8 +187,8 @@
     },
     "append-journal-entry": {
       "apiName": "append-journal-entry",
-      "description": "Append an immutable decision fact to the journal for the given date.",
-      "displayName": "決定事実追記",
+      "description": "Append a new decision fact to the daily journal, linked to a prospect.",
+      "displayName": "Append Journal Entry",
       "operations": [
         {
           "objectTypeApiName": "JournalEntry",
@@ -169,6 +196,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -205,6 +241,15 @@
           "required": true,
           "typeClasses": []
         },
+        "entryDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "EntryDate",
+          "required": true,
+          "typeClasses": []
+        },
         "executionMode": {
           "dataType": {
             "type": "string"
@@ -267,30 +312,48 @@
             }
           }
         },
-        "immutable": {
+        "isFinal": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "Immutable",
+          "displayName": "IsFinal",
           "required": false,
           "typeClasses": []
         },
-        "journalDate": {
+        "ontologyVerificationState": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "JournalDate",
-          "required": true,
+          "displayName": "OntologyVerificationState",
+          "required": false,
           "typeClasses": []
         },
-        "recordedAt": {
+        "rationale": {
           "dataType": {
-            "type": "timestamp"
+            "type": "string"
           },
           "description": "",
-          "displayName": "RecordedAt",
+          "displayName": "Rationale",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "targetRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "TargetRef",
           "required": true,
           "typeClasses": []
         },
@@ -318,8 +381,8 @@
     },
     "apply-suppression": {
       "apiName": "apply-suppression",
-      "description": "Apply a permanent suppression to a storefront URL, preventing further outreach.",
-      "displayName": "受信拒否適用",
+      "description": "Permanently suppress a prospect or source from further evaluation. Suppressions are never removed.",
+      "displayName": "Apply Suppression",
       "operations": [
         {
           "objectTypeApiName": "Suppression",
@@ -327,6 +390,15 @@
         }
       ],
       "parameters": {
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
+          "typeClasses": []
+        },
         "createdAt": {
           "dataType": {
             "type": "timestamp"
@@ -416,12 +488,21 @@
             }
           }
         },
-        "permanent": {
+        "isPermanent": {
           "dataType": {
             "type": "boolean"
           },
           "description": "",
-          "displayName": "Permanent",
+          "displayName": "IsPermanent",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
           "required": false,
           "typeClasses": []
         },
@@ -434,6 +515,15 @@
           "required": true,
           "typeClasses": []
         },
+        "repositoryAnchorId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
         "suppressedAt": {
           "dataType": {
             "type": "timestamp"
@@ -443,12 +533,12 @@
           "required": true,
           "typeClasses": []
         },
-        "suppressedUrl": {
+        "targetRef": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "SuppressedUrl",
+          "displayName": "TargetRef",
           "required": true,
           "typeClasses": []
         },
@@ -476,8 +566,8 @@
     },
     "declare-prospect": {
       "apiName": "declare-prospect",
-      "description": "Manually declare a new prospective operator with storefront URL and business type.",
-      "displayName": "見込み事業者宣言",
+      "description": "Register a new prospect for evaluation by the noren governor, linking it to a source and area.",
+      "displayName": "Declare Prospect",
       "operations": [
         {
           "objectTypeApiName": "Prospect",
@@ -485,22 +575,22 @@
         }
       ],
       "parameters": {
-        "active": {
-          "dataType": {
-            "type": "boolean"
-          },
-          "description": "",
-          "displayName": "Active",
-          "required": false,
-          "typeClasses": []
-        },
-        "businessType": {
+        "areaRef": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "BusinessType",
+          "displayName": "AreaRef",
           "required": true,
+          "typeClasses": []
+        },
+        "canonicalTargetId": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "CanonicalTargetId",
+          "required": false,
           "typeClasses": []
         },
         "createdAt": {
@@ -601,6 +691,24 @@
             }
           }
         },
+        "isSuppressed": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsSuppressed",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "operatorName": {
           "dataType": {
             "type": "string"
@@ -610,12 +718,21 @@
           "required": true,
           "typeClasses": []
         },
-        "storefrontUrl": {
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "StorefrontUrl",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sourceRef": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "SourceRef",
           "required": true,
           "typeClasses": []
         },
@@ -643,8 +760,8 @@
     },
     "record-corpus-receipt": {
       "apiName": "record-corpus-receipt",
-      "description": "Record a single corpus read event with raw path, SHA-256 hash, and byte count.",
-      "displayName": "証憑記録",
+      "description": "Log a single corpus read event with path, SHA-256 digest, and byte count.",
+      "displayName": "Record Corpus Receipt",
       "operations": [
         {
           "objectTypeApiName": "CorpusReceipt",
@@ -661,12 +778,12 @@
           "required": true,
           "typeClasses": []
         },
-        "corpusDate": {
+        "canonicalTargetId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "CorpusDate",
+          "displayName": "CanonicalTargetId",
           "required": false,
           "typeClasses": []
         },
@@ -724,15 +841,6 @@
             }
           }
         },
-        "fetchedAt": {
-          "dataType": {
-            "type": "timestamp"
-          },
-          "description": "",
-          "displayName": "FetchedAt",
-          "required": false,
-          "typeClasses": []
-        },
         "governanceStatus": {
           "dataType": {
             "type": "string"
@@ -768,6 +876,24 @@
             }
           }
         },
+        "isVerified": {
+          "dataType": {
+            "type": "boolean"
+          },
+          "description": "",
+          "displayName": "IsVerified",
+          "required": false,
+          "typeClasses": []
+        },
+        "ontologyVerificationState": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "OntologyVerificationState",
+          "required": false,
+          "typeClasses": []
+        },
         "rawPath": {
           "dataType": {
             "type": "string"
@@ -777,12 +903,30 @@
           "required": true,
           "typeClasses": []
         },
-        "sha256": {
+        "receiptDate": {
+          "dataType": {
+            "type": "timestamp"
+          },
+          "description": "",
+          "displayName": "ReceiptDate",
+          "required": false,
+          "typeClasses": []
+        },
+        "repositoryAnchorId": {
           "dataType": {
             "type": "string"
           },
           "description": "",
-          "displayName": "Sha256",
+          "displayName": "RepositoryAnchorId",
+          "required": false,
+          "typeClasses": []
+        },
+        "sha256Digest": {
+          "dataType": {
+            "type": "string"
+          },
+          "description": "",
+          "displayName": "Sha256Digest",
           "required": true,
           "typeClasses": []
         },
@@ -811,117 +955,109 @@
   },
   "actionTypesFullMetadata": {},
   "interfaceTypes": {
-    "DomainGovernedArtifact": {
+    "gov.DomainGovernedArtifact": {
       "allExtendsInterfaces": [],
       "allLinks": {},
       "allProperties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "allPropertiesV2": {},
-      "apiName": "DomainGovernedArtifact",
-      "description": "Common governed interface for cloud-itonami/app-itonami-loop-noren under ADR-2608130100 and ADR-0093.",
+      "apiName": "gov.DomainGovernedArtifact",
+      "description": "Canonical governed artifact interface imported from west-manifest governance-core.",
       "displayName": "DomainGovernedArtifact",
       "extendsInterfaces": [],
       "implementedByObjectTypes": [],
       "links": {},
       "properties": {
-        "egressPermitted": {
-          "apiName": "egressPermitted",
+        "gov.egressPermitted": {
+          "apiName": "gov.egressPermitted",
           "dataType": {
             "type": "boolean"
           },
-          "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-          "displayName": "Egress Permitted",
+          "displayName": "gov.egressPermitted",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.egressPermitted",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.egressPermitted",
           "typeClasses": []
         },
-        "executionMode": {
-          "apiName": "executionMode",
+        "gov.executionMode": {
+          "apiName": "gov.executionMode",
           "dataType": {
             "type": "string"
           },
-          "description": "Palantir OSDK governed execution mode.",
-          "displayName": "Execution Mode",
+          "displayName": "gov.executionMode",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.executionMode",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.executionMode",
           "typeClasses": []
         },
-        "governanceStatus": {
-          "apiName": "governanceStatus",
+        "gov.governanceStatus": {
+          "apiName": "gov.governanceStatus",
           "dataType": {
             "type": "string"
           },
-          "description": "Fail-closed OSDK governance state.",
-          "displayName": "Governance Status",
+          "displayName": "gov.governanceStatus",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.governanceStatus",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.governanceStatus",
           "typeClasses": []
         },
-        "validationDigest": {
-          "apiName": "validationDigest",
+        "gov.validationDigest": {
+          "apiName": "gov.validationDigest",
           "dataType": {
             "type": "string"
           },
-          "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-          "displayName": "Validation Digest",
+          "displayName": "gov.validationDigest",
           "required": false,
-          "rid": "ri.interface.DomainGovernedArtifact.validationDigest",
+          "rid": "ri.interface.gov.DomainGovernedArtifact.gov.validationDigest",
           "typeClasses": []
         }
       },
       "propertiesV2": {},
-      "rid": "ri.interface.DomainGovernedArtifact"
+      "rid": "ri.interface.gov.DomainGovernedArtifact"
     }
   },
   "objectTypes": {
     "Area": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -936,14 +1072,32 @@
           "linkTypeRid": "ri.Area.area-contains-prospect.Prospect",
           "objectTypeApiName": "Prospect",
           "status": "ACTIVE"
+        },
+        {
+          "apiName": "repositoryAnchor",
+          "cardinality": "ONE",
+          "displayName": "repositoryAnchor",
+          "foreignKeyPropertyApiName": "repositoryAnchorId",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-loop-noren-to-repository-anchor.Area",
+          "objectTypeApiName": "gov.RepositoryAnchor",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "canonicalDomain",
+          "cardinality": "ONE",
+          "displayName": "canonicalDomain",
+          "foreignKeyPropertyApiName": "canonicalTargetId",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-loop-noren-to-canonical-parent.Area",
+          "objectTypeApiName": "oac.SekaiShushuDomain",
+          "status": "ACTIVE"
         }
       ],
       "objectType": {
         "aliases": [],
         "apiName": "Area",
         "datasources": [],
-        "description": "A declared geographic or categorical zone that the discover phase walks to find prospects.",
-        "displayName": "区画",
+        "description": "A declared geographic or categorical zone that the discover loop walks to find prospects. Areas are declared, never derived.",
+        "displayName": "Area",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -952,18 +1106,6 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "active": {
-            "dataType": {
-              "type": "boolean"
-            },
-            "displayName": "Active",
-            "rid": "ri.Area.active",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "areaCode": {
             "dataType": {
               "type": "string"
@@ -976,12 +1118,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "areaName": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "AreaName",
-            "rid": "ri.Area.areaName",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Area.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -994,6 +1136,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.Area.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "declaredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeclaredAt",
+            "rid": "ri.Area.declaredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.Area.displayName",
             "status": {
               "type": "active"
             },
@@ -1048,6 +1214,42 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isActive": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsActive",
+            "rid": "ri.Area.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Area.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Area.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "updatedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1071,18 +1273,6 @@
             },
             "typeClasses": [],
             "visibility": "NORMAL"
-          },
-          "walkOrder": {
-            "dataType": {
-              "type": "integer"
-            },
-            "displayName": "WalkOrder",
-            "rid": "ri.Area.walkOrder",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
           }
         },
         "rid": "ri.Area",
@@ -1094,7 +1284,7 @@
     "CorpusReceipt": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1103,19 +1293,10 @@
       },
       "linkTypes": [
         {
-          "apiName": "prospect",
-          "cardinality": "ONE",
-          "displayName": "prospect",
-          "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Prospect.prospect-has-receipt.CorpusReceipt",
-          "objectTypeApiName": "Prospect",
-          "status": "ACTIVE"
-        },
-        {
-          "apiName": "entries",
+          "apiName": "journalEntries",
           "cardinality": "MANY",
-          "displayName": "entries",
-          "linkTypeRid": "ri.CorpusReceipt.receipt-produces-entry.JournalEntry",
+          "displayName": "journalEntries",
+          "linkTypeRid": "ri.CorpusReceipt.corpus-receipt-for-journal-entry.JournalEntry",
           "objectTypeApiName": "JournalEntry",
           "status": "ACTIVE"
         }
@@ -1124,8 +1305,8 @@
         "aliases": [],
         "apiName": "CorpusReceipt",
         "datasources": [],
-        "description": "A single read event from the corpus pipeline, recording the raw text fetched along with its SHA-256 hash and byte count.",
-        "displayName": "読み取り証憑",
+        "description": "A single read event from the corpus pipeline, recording the path, SHA-256 digest, and byte count of ingested content.",
+        "displayName": "Corpus Receipt",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1146,12 +1327,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "corpusDate": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "CorpusDate",
-            "rid": "ri.CorpusReceipt.corpusDate",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.CorpusReceipt.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1206,24 +1387,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "fetchedAt": {
-            "dataType": {
-              "type": "timestamp"
-            },
-            "displayName": "FetchedAt",
-            "rid": "ri.CorpusReceipt.fetchedAt",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
           "governanceStatus": {
             "dataType": {
               "type": "string"
             },
             "displayName": "GovernanceStatus",
             "rid": "ri.CorpusReceipt.governanceStatus",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "isVerified": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsVerified",
+            "rid": "ri.CorpusReceipt.isVerified",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.CorpusReceipt.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1242,12 +1435,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "sha256": {
+          "receiptDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "ReceiptDate",
+            "rid": "ri.CorpusReceipt.receiptDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "Sha256",
-            "rid": "ri.CorpusReceipt.sha256",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.CorpusReceipt.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sha256Digest": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Sha256Digest",
+            "rid": "ri.CorpusReceipt.sha256Digest",
             "status": {
               "type": "active"
             },
@@ -1288,7 +1505,7 @@
     "JournalEntry": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1297,11 +1514,20 @@
       },
       "linkTypes": [
         {
-          "apiName": "receipt",
+          "apiName": "prospect",
           "cardinality": "ONE",
-          "displayName": "receipt",
+          "displayName": "prospect",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.CorpusReceipt.receipt-produces-entry.JournalEntry",
+          "linkTypeRid": "ri.Prospect.prospect-has-journal-entry.JournalEntry",
+          "objectTypeApiName": "Prospect",
+          "status": "ACTIVE"
+        },
+        {
+          "apiName": "corpusReceipt",
+          "cardinality": "ONE",
+          "displayName": "corpusReceipt",
+          "foreignKeyPropertyApiName": "entityId",
+          "linkTypeRid": "ri.CorpusReceipt.corpus-receipt-for-journal-entry.JournalEntry",
           "objectTypeApiName": "CorpusReceipt",
           "status": "ACTIVE"
         }
@@ -1310,8 +1536,8 @@
         "aliases": [],
         "apiName": "JournalEntry",
         "datasources": [],
-        "description": "An append-only journal line recording a single decision fact produced by the loop orchestrator.",
-        "displayName": "決定事実",
+        "description": "An append-only decision fact recorded in the daily journal. One line per EDN entry, append-only.",
+        "displayName": "Journal Entry",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1320,6 +1546,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.JournalEntry.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1368,6 +1606,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "entryDate": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "EntryDate",
+            "rid": "ri.JournalEntry.entryDate",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "executionMode": {
             "dataType": {
               "type": "string"
@@ -1392,36 +1642,60 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "immutable": {
+          "isFinal": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "Immutable",
-            "rid": "ri.JournalEntry.immutable",
+            "displayName": "IsFinal",
+            "rid": "ri.JournalEntry.isFinal",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "journalDate": {
+          "ontologyVerificationState": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "JournalDate",
-            "rid": "ri.JournalEntry.journalDate",
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.JournalEntry.ontologyVerificationState",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "recordedAt": {
+          "rationale": {
             "dataType": {
-              "type": "timestamp"
+              "type": "string"
             },
-            "displayName": "RecordedAt",
-            "rid": "ri.JournalEntry.recordedAt",
+            "displayName": "Rationale",
+            "rid": "ri.JournalEntry.rationale",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.JournalEntry.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "targetRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "TargetRef",
+            "rid": "ri.JournalEntry.targetRef",
             "status": {
               "type": "active"
             },
@@ -1462,7 +1736,7 @@
     "Prospect": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1489,18 +1763,18 @@
           "status": "ACTIVE"
         },
         {
-          "apiName": "receipts",
+          "apiName": "journalEntries",
           "cardinality": "MANY",
-          "displayName": "receipts",
-          "linkTypeRid": "ri.Prospect.prospect-has-receipt.CorpusReceipt",
-          "objectTypeApiName": "CorpusReceipt",
+          "displayName": "journalEntries",
+          "linkTypeRid": "ri.Prospect.prospect-has-journal-entry.JournalEntry",
+          "objectTypeApiName": "JournalEntry",
           "status": "ACTIVE"
         },
         {
           "apiName": "suppressions",
           "cardinality": "MANY",
           "displayName": "suppressions",
-          "linkTypeRid": "ri.Prospect.prospect-subject-to-suppression.Suppression",
+          "linkTypeRid": "ri.Prospect.prospect-has-suppression.Suppression",
           "objectTypeApiName": "Suppression",
           "status": "ACTIVE"
         }
@@ -1509,8 +1783,8 @@
         "aliases": [],
         "apiName": "Prospect",
         "datasources": [],
-        "description": "A manually declared prospective operator (food-service or e-commerce) whose public storefront is subject to measurement and prescription.",
-        "displayName": "見込み事業者",
+        "description": "A single prospective operator (restaurant, EC shop, etc.) declared by a human for evaluation by the noren governor.",
+        "displayName": "Prospect",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1519,24 +1793,24 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "active": {
+          "areaRef": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Active",
-            "rid": "ri.Prospect.active",
+            "displayName": "AreaRef",
+            "rid": "ri.Prospect.areaRef",
             "status": {
               "type": "active"
             },
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "businessType": {
+          "canonicalTargetId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "BusinessType",
-            "rid": "ri.Prospect.businessType",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Prospect.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1615,6 +1889,30 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "isSuppressed": {
+            "dataType": {
+              "type": "boolean"
+            },
+            "displayName": "IsSuppressed",
+            "rid": "ri.Prospect.isSuppressed",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Prospect.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "operatorName": {
             "dataType": {
               "type": "string"
@@ -1627,12 +1925,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "storefrontUrl": {
+          "repositoryAnchorId": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "StorefrontUrl",
-            "rid": "ri.Prospect.storefrontUrl",
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Prospect.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "sourceRef": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "SourceRef",
+            "rid": "ri.Prospect.sourceRef",
             "status": {
               "type": "active"
             },
@@ -1673,7 +1983,7 @@
     "Source": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1694,8 +2004,8 @@
         "aliases": [],
         "apiName": "Source",
         "datasources": [],
-        "description": "A declared data source (OSM, CC, etc.) used during prospect discovery.",
-        "displayName": "出所",
+        "description": "A declared origin (OSM, Creative Commons, etc.) from which prospects are drawn.",
+        "displayName": "Source",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1704,12 +2014,12 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
-          "active": {
+          "canonicalTargetId": {
             "dataType": {
-              "type": "boolean"
+              "type": "string"
             },
-            "displayName": "Active",
-            "rid": "ri.Source.active",
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Source.canonicalTargetId",
             "status": {
               "type": "active"
             },
@@ -1722,6 +2032,30 @@
             },
             "displayName": "CreatedAt",
             "rid": "ri.Source.createdAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "declaredAt": {
+            "dataType": {
+              "type": "timestamp"
+            },
+            "displayName": "DeclaredAt",
+            "rid": "ri.Source.declaredAt",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "displayName": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "DisplayName",
+            "rid": "ri.Source.displayName",
             "status": {
               "type": "active"
             },
@@ -1776,12 +2110,36 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "reliability": {
+          "isActive": {
             "dataType": {
-              "type": "double"
+              "type": "boolean"
             },
-            "displayName": "Reliability",
-            "rid": "ri.Source.reliability",
+            "displayName": "IsActive",
+            "rid": "ri.Source.isActive",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Source.ontologyVerificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Source.repositoryAnchorId",
             "status": {
               "type": "active"
             },
@@ -1794,18 +2152,6 @@
             },
             "displayName": "SourceType",
             "rid": "ri.Source.sourceType",
-            "status": {
-              "type": "active"
-            },
-            "typeClasses": [],
-            "visibility": "NORMAL"
-          },
-          "sourceUrl": {
-            "dataType": {
-              "type": "string"
-            },
-            "displayName": "SourceUrl",
-            "rid": "ri.Source.sourceUrl",
             "status": {
               "type": "active"
             },
@@ -1846,7 +2192,7 @@
     "Suppression": {
       "implementsInterfaces": [],
       "implementsInterfaces2": {
-        "DomainGovernedArtifact": {
+        "gov.DomainGovernedArtifact": {
           "actionTypes": {},
           "links": {},
           "properties": {},
@@ -1859,7 +2205,7 @@
           "cardinality": "ONE",
           "displayName": "prospect",
           "foreignKeyPropertyApiName": "entityId",
-          "linkTypeRid": "ri.Prospect.prospect-subject-to-suppression.Suppression",
+          "linkTypeRid": "ri.Prospect.prospect-has-suppression.Suppression",
           "objectTypeApiName": "Prospect",
           "status": "ACTIVE"
         }
@@ -1868,8 +2214,8 @@
         "aliases": [],
         "apiName": "Suppression",
         "datasources": [],
-        "description": "A permanent suppression record preventing a specific operator or URL from receiving further outreach.",
-        "displayName": "受信拒否",
+        "description": "A permanent suppression record preventing a prospect or source from being re-evaluated. Suppressions are never deleted.",
+        "displayName": "Suppression",
         "icon": {
           "color": "#2D72D2",
           "name": "cube",
@@ -1878,6 +2224,18 @@
         "pluralDisplayName": "",
         "primaryKey": "entityId",
         "properties": {
+          "canonicalTargetId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "CanonicalTargetId",
+            "rid": "ri.Suppression.canonicalTargetId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "createdAt": {
             "dataType": {
               "type": "timestamp"
@@ -1938,12 +2296,24 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "permanent": {
+          "isPermanent": {
             "dataType": {
               "type": "boolean"
             },
-            "displayName": "Permanent",
-            "rid": "ri.Suppression.permanent",
+            "displayName": "IsPermanent",
+            "rid": "ri.Suppression.isPermanent",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "ontologyVerificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "OntologyVerificationState",
+            "rid": "ri.Suppression.ontologyVerificationState",
             "status": {
               "type": "active"
             },
@@ -1962,6 +2332,18 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
+          "repositoryAnchorId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "RepositoryAnchorId",
+            "rid": "ri.Suppression.repositoryAnchorId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
           "suppressedAt": {
             "dataType": {
               "type": "timestamp"
@@ -1974,12 +2356,12 @@
             "typeClasses": [],
             "visibility": "NORMAL"
           },
-          "suppressedUrl": {
+          "targetRef": {
             "dataType": {
               "type": "string"
             },
-            "displayName": "SuppressedUrl",
-            "rid": "ri.Suppression.suppressedUrl",
+            "displayName": "TargetRef",
+            "rid": "ri.Suppression.targetRef",
             "status": {
               "type": "active"
             },
@@ -2016,54 +2398,176 @@
         "titleProperty": "entityId"
       },
       "sharedPropertyTypeMapping": {}
+    },
+    "gov.RepositoryAnchor": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiLoopNorenGovernedRecords",
+          "cardinality": "MANY",
+          "displayName": "itonamiLoopNorenGovernedRecords",
+          "linkTypeRid": "ri.gov.RepositoryAnchor.itonami-loop-noren-to-repository-anchor.Area",
+          "objectTypeApiName": "Area",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "gov.RepositoryAnchor",
+        "datasources": [],
+        "displayName": "Repository Anchor",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "repoId",
+        "properties": {
+          "org": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Owned Organization",
+            "rid": "ri.gov.RepositoryAnchor.org",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "repoId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Repository ID",
+            "rid": "ri.gov.RepositoryAnchor.repoId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "verificationState": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Verification State",
+            "rid": "ri.gov.RepositoryAnchor.verificationState",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.gov.RepositoryAnchor",
+        "status": "ACTIVE",
+        "titleProperty": "repoId"
+      },
+      "sharedPropertyTypeMapping": {}
+    },
+    "oac.SekaiShushuDomain": {
+      "implementsInterfaces": [],
+      "implementsInterfaces2": {},
+      "linkTypes": [
+        {
+          "apiName": "itonamiLoopNorenDomainItems",
+          "cardinality": "MANY",
+          "displayName": "itonamiLoopNorenDomainItems",
+          "linkTypeRid": "ri.oac.SekaiShushuDomain.itonami-loop-noren-to-canonical-parent.Area",
+          "objectTypeApiName": "Area",
+          "status": "ACTIVE"
+        }
+      ],
+      "objectType": {
+        "aliases": [],
+        "apiName": "oac.SekaiShushuDomain",
+        "datasources": [],
+        "displayName": "Sekai Shushu Domain",
+        "icon": {
+          "color": "#2D72D2",
+          "name": "cube",
+          "type": "blueprint"
+        },
+        "pluralDisplayName": "",
+        "primaryKey": "domainId",
+        "properties": {
+          "canonicalCode": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Code",
+            "rid": "ri.oac.SekaiShushuDomain.canonicalCode",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          },
+          "domainId": {
+            "dataType": {
+              "type": "string"
+            },
+            "displayName": "Canonical Parent ID",
+            "rid": "ri.oac.SekaiShushuDomain.domainId",
+            "status": {
+              "type": "active"
+            },
+            "typeClasses": [],
+            "visibility": "NORMAL"
+          }
+        },
+        "rid": "ri.oac.SekaiShushuDomain",
+        "status": "ACTIVE",
+        "titleProperty": "domainId"
+      },
+      "sharedPropertyTypeMapping": {}
     }
   },
   "ontology": {
     "apiName": "cloudItonamiAppItonamiLoopNoren",
-    "description": "Continuous orchestrator that discovers, reads, and diagnoses public-facing storefronts for food-service and e-commerce operators, then routes exactly one proposal through the governor into the cloud-i",
-    "displayName": "Itonami Loop Noren Orchestrator",
+    "description": "Continuous orchestrator ontology for measuring, prescribing, and governing public-facing storefronts of food-service and e-commerce operators under the itonami.cloud platform.",
+    "displayName": "Itonami Loop Noren",
     "rid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-loop-noren-v1"
   },
   "queryTypes": {},
   "sharedPropertyTypes": {
-    "egressPermitted": {
-      "apiName": "egressPermitted",
+    "gov.egressPermitted": {
+      "apiName": "gov.egressPermitted",
       "dataType": {
         "type": "boolean"
       },
-      "description": "Green-Cross ADR-2608130100 egress posture (false by default).",
-      "displayName": "Egress Permitted",
-      "rid": "ri.spt.egressPermitted",
+      "displayName": "gov.egressPermitted",
+      "rid": "ri.spt.gov.egressPermitted",
       "typeClasses": []
     },
-    "executionMode": {
-      "apiName": "executionMode",
+    "gov.executionMode": {
+      "apiName": "gov.executionMode",
       "dataType": {
         "type": "string"
       },
-      "description": "Palantir OSDK governed execution mode.",
-      "displayName": "Execution Mode",
-      "rid": "ri.spt.executionMode",
+      "displayName": "gov.executionMode",
+      "rid": "ri.spt.gov.executionMode",
       "typeClasses": []
     },
-    "governanceStatus": {
-      "apiName": "governanceStatus",
+    "gov.governanceStatus": {
+      "apiName": "gov.governanceStatus",
       "dataType": {
         "type": "string"
       },
-      "description": "Fail-closed OSDK governance state.",
-      "displayName": "Governance Status",
-      "rid": "ri.spt.governanceStatus",
+      "displayName": "gov.governanceStatus",
+      "rid": "ri.spt.gov.governanceStatus",
       "typeClasses": []
     },
-    "validationDigest": {
-      "apiName": "validationDigest",
+    "gov.validationDigest": {
+      "apiName": "gov.validationDigest",
       "dataType": {
         "type": "string"
       },
-      "description": "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
-      "displayName": "Validation Digest",
-      "rid": "ri.spt.validationDigest",
+      "displayName": "gov.validationDigest",
+      "rid": "ri.spt.gov.validationDigest",
       "typeClasses": []
     }
   },

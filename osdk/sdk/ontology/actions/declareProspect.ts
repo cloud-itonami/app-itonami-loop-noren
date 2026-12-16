@@ -11,16 +11,16 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace declareProspect {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    active: {
-      displayName: 'Active';
-      multiplicity: false;
-      nullable: true;
-      type: 'boolean';
-    };
-    businessType: {
-      displayName: 'BusinessType';
+    areaRef: {
+      displayName: 'AreaRef';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     createdAt: {
@@ -59,14 +59,32 @@ export namespace declareProspect {
       nullable: false;
       type: 'string';
     };
+    isSuppressed: {
+      displayName: 'IsSuppressed';
+      multiplicity: false;
+      nullable: true;
+      type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     operatorName: {
       displayName: 'OperatorName';
       multiplicity: false;
       nullable: false;
       type: 'string';
     };
-    storefrontUrl: {
-      displayName: 'StorefrontUrl';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    sourceRef: {
+      displayName: 'SourceRef';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -86,12 +104,12 @@ export namespace declareProspect {
   };
 
   /**
-   * Manually declare a new prospective operator with storefront URL and business type.
+   * Register a new prospect for evaluation by the noren governor, linking it to a source and area.
    */
   export interface Params {
-    readonly active?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly areaRef: ActionParam.PrimitiveType<'string'>;
 
-    readonly businessType: ActionParam.PrimitiveType<'string'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -105,9 +123,15 @@ export namespace declareProspect {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
+    readonly isSuppressed?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly operatorName: ActionParam.PrimitiveType<'string'>;
 
-    readonly storefrontUrl: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly sourceRef: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -117,7 +141,7 @@ export namespace declareProspect {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Manually declare a new prospective operator with storefront URL and business type.
+     * Register a new prospect for evaluation by the noren governor, linking it to a source and area.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: declareProspect.Params,
@@ -132,30 +156,33 @@ export namespace declareProspect {
 }
 
 /**
- * Manually declare a new prospective operator with storefront URL and business type.
+ * Register a new prospect for evaluation by the noren governor, linking it to a source and area.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"boolean">} [active]
- * @param {ActionParam.PrimitiveType<"string">} businessType
+ * @param {ActionParam.PrimitiveType<"string">} areaRef
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"timestamp">} [declaredAt]
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
+ * @param {ActionParam.PrimitiveType<"boolean">} [isSuppressed]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} operatorName
- * @param {ActionParam.PrimitiveType<"string">} storefrontUrl
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} sourceRef
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface declareProspect extends ActionDefinition<declareProspect.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'declareProspect';
-    description: 'Manually declare a new prospective operator with storefront URL and business type.';
-    displayName: '見込み事業者宣言';
+    description: 'Register a new prospect for evaluation by the noren governor, linking it to a source and area.';
+    displayName: 'Declare Prospect';
     modifiedEntities: {
       Prospect: {
         created: true;

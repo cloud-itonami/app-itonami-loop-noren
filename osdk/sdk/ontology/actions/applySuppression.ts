@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace applySuppression {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -41,16 +47,28 @@ export namespace applySuppression {
       nullable: false;
       type: 'string';
     };
-    permanent: {
-      displayName: 'Permanent';
+    isPermanent: {
+      displayName: 'IsPermanent';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
+    };
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
     };
     reason: {
       displayName: 'Reason';
       multiplicity: false;
       nullable: false;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
       type: 'string';
     };
     suppressedAt: {
@@ -59,8 +77,8 @@ export namespace applySuppression {
       nullable: false;
       type: 'timestamp';
     };
-    suppressedUrl: {
-      displayName: 'SuppressedUrl';
+    targetRef: {
+      displayName: 'TargetRef';
       multiplicity: false;
       nullable: false;
       type: 'string';
@@ -80,9 +98,11 @@ export namespace applySuppression {
   };
 
   /**
-   * Apply a permanent suppression to a storefront URL, preventing further outreach.
+   * Permanently suppress a prospect or source from further evaluation. Suppressions are never removed.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly egressPermitted: ActionParam.PrimitiveType<'boolean'>;
@@ -93,13 +113,17 @@ export namespace applySuppression {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly permanent?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isPermanent?: ActionParam.PrimitiveType<'boolean'> | null;
+
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
     readonly reason: ActionParam.PrimitiveType<'string'>;
 
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly suppressedAt: ActionParam.PrimitiveType<'timestamp'>;
 
-    readonly suppressedUrl: ActionParam.PrimitiveType<'string'>;
+    readonly targetRef: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +133,7 @@ export namespace applySuppression {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Apply a permanent suppression to a storefront URL, preventing further outreach.
+     * Permanently suppress a prospect or source from further evaluation. Suppressions are never removed.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: applySuppression.Params,
@@ -124,29 +148,32 @@ export namespace applySuppression {
 }
 
 /**
- * Apply a permanent suppression to a storefront URL, preventing further outreach.
+ * Permanently suppress a prospect or source from further evaluation. Suppressions are never removed.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [permanent]
+ * @param {ActionParam.PrimitiveType<"boolean">} [isPermanent]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
  * @param {ActionParam.PrimitiveType<"string">} reason
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
  * @param {ActionParam.PrimitiveType<"timestamp">} suppressedAt
- * @param {ActionParam.PrimitiveType<"string">} suppressedUrl
+ * @param {ActionParam.PrimitiveType<"string">} targetRef
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface applySuppression extends ActionDefinition<applySuppression.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'applySuppression';
-    description: 'Apply a permanent suppression to a storefront URL, preventing further outreach.';
-    displayName: '受信拒否適用';
+    description: 'Permanently suppress a prospect or source from further evaluation. Suppressions are never removed.';
+    displayName: 'Apply Suppression';
     modifiedEntities: {
       Suppression: {
         created: true;

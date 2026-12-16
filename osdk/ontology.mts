@@ -1,9 +1,12 @@
 import {
+  type InterfaceType,
+  type ObjectType,
+  OntologyEntityTypeEnum,
   defineCreateObjectAction,
-  defineInterface,
   defineLink,
   defineObject,
-  defineSharedPropertyType,
+  importOntologyEntity,
+  importSharedPropertyType,
 } from "@osdk/maker";
 
 const str = () => ({ type: "string" as const });
@@ -31,97 +34,144 @@ const reqChoice = (values: readonly string[]) => ({
   allowedValues: oneOf(values),
 });
 
-export const sptValidationDigest = defineSharedPropertyType({
+// Canonical SharedPropertyTypes imported from com-junkawasaki/west-manifest governance-core (zero local duplication)
+export const sptValidationDigest = importSharedPropertyType({
   apiName: "validationDigest",
-  displayName: "Validation Digest",
-  type: "string",
-  description: "SHA-256 digest binding VALIDATE_ONLY admission to VALIDATE_AND_EXECUTE.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptExecutionMode = defineSharedPropertyType({
+export const sptExecutionMode = importSharedPropertyType({
   apiName: "executionMode",
-  displayName: "Execution Mode",
-  type: "string",
-  description: "Palantir OSDK governed execution mode.",
+  packageName: "gov",
+  typeHint: "string",
 });
-export const sptEgressPermitted = defineSharedPropertyType({
+export const sptEgressPermitted = importSharedPropertyType({
   apiName: "egressPermitted",
-  displayName: "Egress Permitted",
-  type: "boolean",
-  description: "Green-Cross ADR-2608130100 egress posture (false by default).",
+  packageName: "gov",
+  typeHint: "boolean",
 });
-export const sptGovernanceStatus = defineSharedPropertyType({
+export const sptGovernanceStatus = importSharedPropertyType({
   apiName: "governanceStatus",
-  displayName: "Governance Status",
-  type: "string",
-  description: "Fail-closed OSDK governance state.",
+  packageName: "gov",
+  typeHint: "string",
 });
 
-export const domainGovernedArtifact = defineInterface({
-  apiName: "DomainGovernedArtifact",
-  displayName: "DomainGovernedArtifact",
-  description: "Common governed interface for cloud-itonami/app-itonami-loop-noren under ADR-2608130100 and ADR-0093.",
-  properties: {
-    validationDigest: sptValidationDigest,
-    executionMode: sptExecutionMode,
-    egressPermitted: sptEgressPermitted,
-    governanceStatus: sptGovernanceStatus,
+// Canonical InterfaceType imported from west-manifest.governance-core
+export const extDomainGovernedArtifact = {
+  __type: OntologyEntityTypeEnum.INTERFACE_TYPE,
+  apiName: "gov.DomainGovernedArtifact",
+  displayMetadata: {
+    displayName: "DomainGovernedArtifact",
+    description: "Canonical governed artifact interface imported from west-manifest governance-core.",
   },
-});
+  status: { type: "active" as const },
+  extendsInterfaces: [],
+  links: [],
+  propertiesV2: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+  propertiesV3: {
+    "gov.validationDigest": { required: true, sharedPropertyType: sptValidationDigest },
+    "gov.executionMode": { required: true, sharedPropertyType: sptExecutionMode },
+    "gov.egressPermitted": { required: true, sharedPropertyType: sptEgressPermitted },
+    "gov.governanceStatus": { required: true, sharedPropertyType: sptGovernanceStatus },
+  },
+} as const;
+importOntologyEntity(extDomainGovernedArtifact as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+// Canonical parent ObjectTypes imported for cross-ontology defineLink
+export const extRepositoryAnchor = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "gov.RepositoryAnchor",
+  displayName: "Repository Anchor",
+  pluralDisplayName: "Repository Anchors",
+  primaryKeyPropertyApiName: "repoId",
+  titlePropertyApiName: "repoId",
+  properties: [
+    { apiName: "repoId", type: "string", displayName: "Repository ID" },
+    { apiName: "org", type: "string", displayName: "Owned Organization" },
+    { apiName: "verificationState", type: "string", displayName: "Verification State" },
+  ],
+} as const;
+importOntologyEntity(extRepositoryAnchor as unknown as Parameters<typeof importOntologyEntity>[0]);
+
+export const extCanonicalParent = {
+  __type: OntologyEntityTypeEnum.OBJECT_TYPE,
+  apiName: "oac.SekaiShushuDomain",
+  displayName: "Sekai Shushu Domain",
+  pluralDisplayName: "Sekai Shushu Domains",
+  primaryKeyPropertyApiName: "domainId",
+  titlePropertyApiName: "domainId",
+  properties: [
+    { apiName: "domainId", type: "string", displayName: "Canonical Parent ID" },
+    { apiName: "canonicalCode", type: "string", displayName: "Canonical Code" },
+  ],
+} as const;
+importOntologyEntity(extCanonicalParent as unknown as Parameters<typeof importOntologyEntity>[0]);
 
 const interfaceMapping = [
   {
-    implements: domainGovernedArtifact,
+    implements: extDomainGovernedArtifact as unknown as InterfaceType,
     propertyMapping: [
-      { interfaceProperty: "validationDigest", mapsTo: "validationDigest" },
-      { interfaceProperty: "executionMode", mapsTo: "executionMode" },
-      { interfaceProperty: "egressPermitted", mapsTo: "egressPermitted" },
-      { interfaceProperty: "governanceStatus", mapsTo: "governanceStatus" },
+      { interfaceProperty: "gov.validationDigest", mapsTo: "validationDigest" },
+      { interfaceProperty: "gov.executionMode", mapsTo: "executionMode" },
+      { interfaceProperty: "gov.egressPermitted", mapsTo: "egressPermitted" },
+      { interfaceProperty: "gov.governanceStatus", mapsTo: "governanceStatus" },
     ],
   },
 ];
 
-export const objProspect = defineObject({
-  apiName: "Prospect",
-  displayName: "見込み事業者",
-  pluralDisplayName: "見込み事業者s",
-  description: "A manually declared prospective operator (food-service or e-commerce) whose public storefront is subject to measurement and prescription.",
-  primaryKeyPropertyApiName: "entityId",
-  titlePropertyApiName: "entityId",
-  implementsInterfaces: interfaceMapping,
-  properties: {
-    entityId: str(),
-    storefrontUrl: str(),
-    operatorName: str(),
-    businessType: str(),
-    declaredAt: ts(),
-    active: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
-    createdAt: ts(),
-    updatedAt: ts(),
-  },
-});
-
 export const objArea = defineObject({
   apiName: "Area",
-  displayName: "区画",
-  pluralDisplayName: "区画s",
-  description: "A declared geographic or categorical zone that the discover phase walks to find prospects.",
+  displayName: "Area",
+  pluralDisplayName: "Areas",
+  description: "A declared geographic or categorical zone that the discover loop walks to find prospects. Areas are declared, never derived.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     areaCode: str(),
-    areaName: str(),
-    walkOrder: int(),
-    active: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    displayName: str(),
+    isActive: bool(),
+    declaredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
+    createdAt: ts(),
+    updatedAt: ts(),
+  },
+});
+
+export const objProspect = defineObject({
+  apiName: "Prospect",
+  displayName: "Prospect",
+  pluralDisplayName: "Prospects",
+  description: "A single prospective operator (restaurant, EC shop, etc.) declared by a human for evaluation by the noren governor.",
+  primaryKeyPropertyApiName: "entityId",
+  titlePropertyApiName: "entityId",
+  implementsInterfaces: interfaceMapping,
+  properties: {
+    entityId: str(),
+    operatorName: str(),
+    sourceRef: str(),
+    areaRef: str(),
+    declaredAt: ts(),
+    isSuppressed: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -129,22 +179,25 @@ export const objArea = defineObject({
 
 export const objSource = defineObject({
   apiName: "Source",
-  displayName: "出所",
-  pluralDisplayName: "出所s",
-  description: "A declared data source (OSM, CC, etc.) used during prospect discovery.",
+  displayName: "Source",
+  pluralDisplayName: "Sources",
+  description: "A declared origin (OSM, Creative Commons, etc.) from which prospects are drawn.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     sourceType: str(),
-    sourceUrl: str(),
-    reliability: dbl(),
-    active: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    displayName: str(),
+    isActive: bool(),
+    declaredAt: ts(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -152,23 +205,26 @@ export const objSource = defineObject({
 
 export const objCorpusReceipt = defineObject({
   apiName: "CorpusReceipt",
-  displayName: "読み取り証憑",
-  pluralDisplayName: "読み取り証憑s",
-  description: "A single read event from the corpus pipeline, recording the raw text fetched along with its SHA-256 hash and byte count.",
+  displayName: "Corpus Receipt",
+  pluralDisplayName: "Corpus Receipts",
+  description: "A single read event from the corpus pipeline, recording the path, SHA-256 digest, and byte count of ingested content.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
     rawPath: str(),
-    sha256: str(),
+    sha256Digest: str(),
     byteCount: int(),
-    fetchedAt: ts(),
-    corpusDate: str(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    receiptDate: ts(),
+    isVerified: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -176,22 +232,26 @@ export const objCorpusReceipt = defineObject({
 
 export const objJournalEntry = defineObject({
   apiName: "JournalEntry",
-  displayName: "決定事実",
-  pluralDisplayName: "決定事実s",
-  description: "An append-only journal line recording a single decision fact produced by the loop orchestrator.",
+  displayName: "Journal Entry",
+  pluralDisplayName: "Journal Entrys",
+  description: "An append-only decision fact recorded in the daily journal. One line per EDN entry, append-only.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
+    entryDate: ts(),
     decisionType: str(),
-    journalDate: str(),
-    recordedAt: ts(),
-    immutable: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    targetRef: str(),
+    rationale: str(),
+    isFinal: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -199,22 +259,25 @@ export const objJournalEntry = defineObject({
 
 export const objSuppression = defineObject({
   apiName: "Suppression",
-  displayName: "受信拒否",
-  pluralDisplayName: "受信拒否s",
-  description: "A permanent suppression record preventing a specific operator or URL from receiving further outreach.",
+  displayName: "Suppression",
+  pluralDisplayName: "Suppressions",
+  description: "A permanent suppression record preventing a prospect or source from being re-evaluated. Suppressions are never deleted.",
   primaryKeyPropertyApiName: "entityId",
   titlePropertyApiName: "entityId",
   implementsInterfaces: interfaceMapping,
   properties: {
     entityId: str(),
-    suppressedUrl: str(),
+    targetRef: str(),
     reason: str(),
     suppressedAt: ts(),
-    permanent: bool(),
-    validationDigest: str(),
-    executionMode: str(),
-    egressPermitted: bool(),
-    governanceStatus: str(),
+    isPermanent: bool(),
+    repositoryAnchorId: str(),
+    canonicalTargetId: str(),
+    ontologyVerificationState: str(),
+    validationDigest: { type: "string" as const, sharedPropertyType: sptValidationDigest },
+    executionMode: { type: "string" as const, sharedPropertyType: sptExecutionMode },
+    egressPermitted: { type: "boolean" as const, sharedPropertyType: sptEgressPermitted },
+    governanceStatus: { type: "string" as const, sharedPropertyType: sptGovernanceStatus },
     createdAt: ts(),
     updatedAt: ts(),
   },
@@ -266,19 +329,19 @@ export const linkSourceYieldsProspect = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkProspectHasReceipt = defineLink({
-  apiName: "prospectHasReceipt",
+export const linkProspectHasJournalEntry = defineLink({
+  apiName: "prospectHasJournalEntry",
   one: {
     object: objProspect,
     metadata: {
-      apiName: "receipts",
-      displayName: "receipts",
-      pluralDisplayName: "receipts",
+      apiName: "journalEntries",
+      displayName: "journalEntries",
+      pluralDisplayName: "journalEntries",
       visibility: "NORMAL",
     },
   },
   toMany: {
-    object: objCorpusReceipt,
+    object: objJournalEntry,
     metadata: {
       apiName: "prospect",
       displayName: "prospect",
@@ -289,31 +352,8 @@ export const linkProspectHasReceipt = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const linkReceiptProducesEntry = defineLink({
-  apiName: "receiptProducesEntry",
-  one: {
-    object: objCorpusReceipt,
-    metadata: {
-      apiName: "entries",
-      displayName: "entries",
-      pluralDisplayName: "entries",
-      visibility: "NORMAL",
-    },
-  },
-  toMany: {
-    object: objJournalEntry,
-    metadata: {
-      apiName: "receipt",
-      displayName: "receipt",
-      pluralDisplayName: "receipt",
-      visibility: "NORMAL",
-    },
-  },
-  manyForeignKeyProperty: "entityId",
-});
-
-export const linkProspectSubjectToSuppression = defineLink({
-  apiName: "prospectSubjectToSuppression",
+export const linkProspectHasSuppression = defineLink({
+  apiName: "prospectHasSuppression",
   one: {
     object: objProspect,
     metadata: {
@@ -335,17 +375,105 @@ export const linkProspectSubjectToSuppression = defineLink({
   manyForeignKeyProperty: "entityId",
 });
 
-export const actionDeclareProspect = defineCreateObjectAction({
-  objectType: objProspect,
-  apiName: "declare-prospect",
-  displayName: "見込み事業者宣言",
-  description: "Manually declare a new prospective operator with storefront URL and business type.",
+export const linkCorpusReceiptForJournalEntry = defineLink({
+  apiName: "corpusReceiptForJournalEntry",
+  one: {
+    object: objCorpusReceipt,
+    metadata: {
+      apiName: "journalEntries",
+      displayName: "journalEntries",
+      pluralDisplayName: "journalEntries",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objJournalEntry,
+    metadata: {
+      apiName: "corpusReceipt",
+      displayName: "corpusReceipt",
+      pluralDisplayName: "corpusReceipt",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "entityId",
+});
+
+export const linkToRepositoryAnchor = defineLink({
+  apiName: "itonamiLoopNorenToRepositoryAnchor",
+  one: {
+    object: extRepositoryAnchor as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiLoopNorenGovernedRecords",
+      displayName: "itonamiLoopNorenGovernedRecords",
+      pluralDisplayName: "itonamiLoopNorenGovernedRecords",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objArea,
+    metadata: {
+      apiName: "repositoryAnchor",
+      displayName: "repositoryAnchor",
+      pluralDisplayName: "repositoryAnchor",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "repositoryAnchorId",
+});
+
+export const linkToCanonicalParent = defineLink({
+  apiName: "itonamiLoopNorenToCanonicalParent",
+  one: {
+    object: extCanonicalParent as unknown as ObjectType,
+    metadata: {
+      apiName: "itonamiLoopNorenDomainItems",
+      displayName: "itonamiLoopNorenDomainItems",
+      pluralDisplayName: "itonamiLoopNorenDomainItems",
+      visibility: "NORMAL",
+    },
+  },
+  toMany: {
+    object: objArea,
+    metadata: {
+      apiName: "canonicalDomain",
+      displayName: "canonicalDomain",
+      pluralDisplayName: "canonicalDomain",
+      visibility: "NORMAL",
+    },
+  },
+  manyForeignKeyProperty: "canonicalTargetId",
+});
+
+export const actionActivateArea = defineCreateObjectAction({
+  objectType: objArea,
+  apiName: "activate-area",
+  displayName: "Activate Area",
+  description: "Set an Area to active status so the discover loop begins walking it for prospects.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    storefrontUrl: reqStr(),
+    areaCode: reqStr(),
+    displayName: reqStr(),
+    isActive: reqBool(),
+    egressPermitted: reqBool(),
+    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
+    validationDigest: reqStr(),
+    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
+    createdAt: reqTs(),
+  },
+});
+
+export const actionDeclareProspect = defineCreateObjectAction({
+  objectType: objProspect,
+  apiName: "declare-prospect",
+  displayName: "Declare Prospect",
+  description: "Register a new prospect for evaluation by the noren governor, linking it to a source and area.",
+  status: "active",
+  parameterConfiguration: {
+    entityId: reqStr(),
     operatorName: reqStr(),
-    businessType: reqStr(),
+    sourceRef: reqStr(),
+    areaRef: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -357,13 +485,13 @@ export const actionDeclareProspect = defineCreateObjectAction({
 export const actionRecordCorpusReceipt = defineCreateObjectAction({
   objectType: objCorpusReceipt,
   apiName: "record-corpus-receipt",
-  displayName: "証憑記録",
-  description: "Record a single corpus read event with raw path, SHA-256 hash, and byte count.",
+  displayName: "Record Corpus Receipt",
+  description: "Log a single corpus read event with path, SHA-256 digest, and byte count.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
     rawPath: reqStr(),
-    sha256: reqStr(),
+    sha256Digest: reqStr(),
     byteCount: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
@@ -376,14 +504,14 @@ export const actionRecordCorpusReceipt = defineCreateObjectAction({
 export const actionAppendJournalEntry = defineCreateObjectAction({
   objectType: objJournalEntry,
   apiName: "append-journal-entry",
-  displayName: "決定事実追記",
-  description: "Append an immutable decision fact to the journal for the given date.",
+  displayName: "Append Journal Entry",
+  description: "Append a new decision fact to the daily journal, linked to a prospect.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
+    entryDate: reqTs(),
     decisionType: reqStr(),
-    journalDate: reqStr(),
-    recordedAt: reqTs(),
+    targetRef: reqStr(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
@@ -395,33 +523,14 @@ export const actionAppendJournalEntry = defineCreateObjectAction({
 export const actionApplySuppression = defineCreateObjectAction({
   objectType: objSuppression,
   apiName: "apply-suppression",
-  displayName: "受信拒否適用",
-  description: "Apply a permanent suppression to a storefront URL, preventing further outreach.",
+  displayName: "Apply Suppression",
+  description: "Permanently suppress a prospect or source from further evaluation. Suppressions are never removed.",
   status: "active",
   parameterConfiguration: {
     entityId: reqStr(),
-    suppressedUrl: reqStr(),
+    targetRef: reqStr(),
     reason: reqStr(),
     suppressedAt: reqTs(),
-    egressPermitted: reqBool(),
-    executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
-    validationDigest: reqStr(),
-    governanceStatus: reqChoice(["admitted", "passed", "recorded", "blocked"]),
-    createdAt: reqTs(),
-  },
-});
-
-export const actionActivateArea = defineCreateObjectAction({
-  objectType: objArea,
-  apiName: "activate-area",
-  displayName: "区画有効化",
-  description: "Enable or disable a geographic area in the discover walk sequence.",
-  status: "active",
-  parameterConfiguration: {
-    entityId: reqStr(),
-    areaCode: reqStr(),
-    areaName: reqStr(),
-    walkOrder: reqInt(),
     egressPermitted: reqBool(),
     executionMode: reqChoice(["VALIDATE_ONLY", "VALIDATE_AND_EXECUTE"]),
     validationDigest: reqStr(),
