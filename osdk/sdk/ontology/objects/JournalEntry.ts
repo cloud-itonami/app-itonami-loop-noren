@@ -1,6 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
+import type { Prospect } from './Prospect.js';
 import type { CorpusReceipt } from './CorpusReceipt.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -17,23 +18,34 @@ import type {
 
 export namespace JournalEntry {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'decisionType'
     | 'egressPermitted'
     | 'entityId'
+    | 'entryDate'
     | 'executionMode'
     | 'governanceStatus'
-    | 'immutable'
-    | 'journalDate'
-    | 'recordedAt'
+    | 'isFinal'
+    | 'ontologyVerificationState'
+    | 'rationale'
+    | 'repositoryAnchorId'
+    | 'targetRef'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly receipt: $SingleLinkAccessor<CorpusReceipt>;
+    readonly corpusReceipt: $SingleLinkAccessor<CorpusReceipt>;
+    readonly prospect: $SingleLinkAccessor<Prospect>;
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -61,6 +73,12 @@ export namespace JournalEntry {
     /**
      *   property status: active
      *
+     *   display name: 'EntryDate'
+     */
+    readonly entryDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -73,21 +91,33 @@ export namespace JournalEntry {
     /**
      *   property status: active
      *
-     *   display name: 'Immutable'
+     *   display name: 'IsFinal'
      */
-    readonly immutable: $PropType['boolean'] | undefined;
+    readonly isFinal: $PropType['boolean'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'JournalDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly journalDate: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'Rationale'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly rationale: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetRef'
+     */
+    readonly targetRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +160,8 @@ export interface JournalEntry extends $ObjectTypeDefinition {
     strictProps: JournalEntry.StrictProps;
     requiredProps: 'entityId';
     apiName: 'JournalEntry';
-    description: 'An append-only journal line recording a single decision fact produced by the loop orchestrator.';
-    displayName: '決定事実';
+    description: 'An append-only decision fact recorded in the daily journal. One line per EDN entry, append-only.';
+    displayName: 'Journal Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,18 +169,25 @@ export interface JournalEntry extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      receipt: $ObjectMetadata.Link<CorpusReceipt, false>;
+      corpusReceipt: $ObjectMetadata.Link<CorpusReceipt, false>;
+      prospect: $ObjectMetadata.Link<Prospect, false>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -178,6 +215,12 @@ export interface JournalEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'EntryDate'
+       */
+      entryDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -190,21 +233,33 @@ export interface JournalEntry extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Immutable'
+       *   display name: 'IsFinal'
        */
-      immutable: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isFinal: $PropertyDef<'boolean', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'JournalDate'
+       *   display name: 'OntologyVerificationState'
        */
-      journalDate: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'Rationale'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      rationale: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetRef'
+       */
+      targetRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

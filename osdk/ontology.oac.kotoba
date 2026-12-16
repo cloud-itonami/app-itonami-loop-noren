@@ -6,57 +6,65 @@
   (:version 1)
   (:schema-version "kotoba/oac/v1")
   (:status :active-companion)
-  (:as-of "2026-12-15")
+  (:verification-state :hypothesis)
+  (:as-of "2026-12-16")
   (:authority "cloud-itonami/app-itonami-loop-noren")
   (:iri-base "https://itonami.cloud/ns/itonami-loop-noren#")
-
-  (class :itonami-loop-noren/Prospect
-    (:extends [:kotoba/Resource])
-    (:implements [:itonami-loop-noren/DomainGovernedArtifact])
-    (:primary-key :itonami-loop-noren/entityId)
-    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/storefrontUrl :itonami-loop-noren/operatorName :itonami-loop-noren/businessType :itonami-loop-noren/declaredAt :itonami-loop-noren/active])
-    (:invariant "A Prospect must be manually declared; no automated scoring or eligibility judgment is permitted within this repository.")
-    (:meaning "Human-declared prospective operator entering the pipeline"))
+  (:imports ["lang/ontology-as-code.kotoba" "west-manifest/docs/process-cycle/ontology/oac/governance-core.kotoba" "itonami/ontology/oac-keisan-shushu.kotoba"])
 
   (class :itonami-loop-noren/Area
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-loop-noren/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-loop-noren/entityId)
-    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/areaCode :itonami-loop-noren/areaName :itonami-loop-noren/walkOrder :itonami-loop-noren/active])
-    (:invariant "Each CorpusReceipt must carry a valid SHA-256 digest matching the stored raw bytes; no receipt may be fabricated or duplicated.")
-    (:meaning "Single-read event with cryptographic hash verification"))
+    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/areaCode :itonami-loop-noren/displayName :itonami-loop-noren/isActive :itonami-loop-noren/declaredAt])
+    (:invariant "An Area must be declared before activation; activation requires isActive to transition from false to true.")
+    (:meaning "Governed declaration of a discovery zone"))
+
+  (class :itonami-loop-noren/Prospect
+    (:extends [:kotoba/Resource])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
+    (:primary-key :itonami-loop-noren/entityId)
+    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/operatorName :itonami-loop-noren/sourceRef :itonami-loop-noren/areaRef :itonami-loop-noren/declaredAt :itonami-loop-noren/isSuppressed])
+    (:invariant "A Prospect cannot be created if its linked Source is inactive or if a permanent Suppression exists for the target.")
+    (:meaning "Human-declared entry point for governor evaluation"))
 
   (class :itonami-loop-noren/Source
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-loop-noren/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-loop-noren/entityId)
-    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/sourceType :itonami-loop-noren/sourceUrl :itonami-loop-noren/reliability :itonami-loop-noren/active])
-    (:invariant "JournalEntry records are append-only; once written, entries are immutable and may never be modified or deleted.")
-    (:meaning "Immutable append-only decision log"))
+    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/sourceType :itonami-loop-noren/displayName :itonami-loop-noren/isActive :itonami-loop-noren/declaredAt])
+    (:invariant "Every CorpusReceipt must carry a valid SHA-256 digest; isVerified must be true before the receipt is linked to a JournalEntry.")
+    (:meaning "Content-addressable receipt of ingested text"))
 
   (class :itonami-loop-noren/CorpusReceipt
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-loop-noren/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-loop-noren/entityId)
-    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/rawPath :itonami-loop-noren/sha256 :itonami-loop-noren/byteCount :itonami-loop-noren/fetchedAt :itonami-loop-noren/corpusDate])
-    (:invariant "A Suppression marked permanent cannot be removed or overridden; suppression is never auto-generated.")
-    (:meaning "Permanent outreach block"))
+    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/rawPath :itonami-loop-noren/sha256Digest :itonami-loop-noren/byteCount :itonami-loop-noren/receiptDate :itonami-loop-noren/isVerified])
+    (:invariant "Once isFinal is true on a JournalEntry, no further JournalEntry may be appended for the same targetRef with a conflicting decisionType.")
+    (:meaning "Append-only decision record with finality semantics"))
 
   (class :itonami-loop-noren/JournalEntry
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-loop-noren/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-loop-noren/entityId)
-    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/decisionType :itonami-loop-noren/journalDate :itonami-loop-noren/recordedAt :itonami-loop-noren/immutable])
-    (:invariant "No objectType in this ontology may contain scoring logic, eligibility rules, or prescription truth; all such decisions are delegated to koto")
-    (:meaning "Enforcement that domain truth lives outside this repository"))
+    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/entryDate :itonami-loop-noren/decisionType :itonami-loop-noren/targetRef :itonami-loop-noren/rationale :itonami-loop-noren/isFinal])
+    (:invariant "isPermanent must always be true on a Suppression; no action may delete or deactivate a Suppression record.")
+    (:meaning "Irreversible exclusion of an entity from evaluation"))
 
   (class :itonami-loop-noren/Suppression
     (:extends [:kotoba/Resource])
-    (:implements [:itonami-loop-noren/DomainGovernedArtifact])
+    (:implements [:gov/DomainGovernedArtifact :gov/DomainGovernedArtifact])
+    (:verification-state :hypothesis)
     (:primary-key :itonami-loop-noren/entityId)
-    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/suppressedUrl :itonami-loop-noren/reason :itonami-loop-noren/suppressedAt :itonami-loop-noren/permanent])
+    (:required [:itonami-loop-noren/entityId :itonami-loop-noren/targetRef :itonami-loop-noren/reason :itonami-loop-noren/suppressedAt :itonami-loop-noren/isPermanent])
     (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
-    (:meaning "A permanent suppression record preventing a specific operator or URL from receiving further outreach."))
+    (:meaning "A permanent suppression record preventing a prospect or source from being re-evaluated. Suppressions are never deleted."))
 
   (relation :itonami-loop-noren/areaContainsProspect
     (:from :itonami-loop-noren/Area)
@@ -68,49 +76,61 @@
     (:to :itonami-loop-noren/Prospect)
     (:foreign-key :itonami-loop-noren/entityId))
 
-  (relation :itonami-loop-noren/prospectHasReceipt
+  (relation :itonami-loop-noren/prospectHasJournalEntry
     (:from :itonami-loop-noren/Prospect)
-    (:to :itonami-loop-noren/CorpusReceipt)
-    (:foreign-key :itonami-loop-noren/entityId))
-
-  (relation :itonami-loop-noren/receiptProducesEntry
-    (:from :itonami-loop-noren/CorpusReceipt)
     (:to :itonami-loop-noren/JournalEntry)
     (:foreign-key :itonami-loop-noren/entityId))
 
-  (relation :itonami-loop-noren/prospectSubjectToSuppression
+  (relation :itonami-loop-noren/prospectHasSuppression
     (:from :itonami-loop-noren/Prospect)
     (:to :itonami-loop-noren/Suppression)
     (:foreign-key :itonami-loop-noren/entityId))
 
-  (action :itonami-loop-noren/declare-prospect
-    (:target :itonami-loop-noren/Prospect)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Manually declare a new prospective operator with storefront URL and business type."))
+  (relation :itonami-loop-noren/corpusReceiptForJournalEntry
+    (:from :itonami-loop-noren/CorpusReceipt)
+    (:to :itonami-loop-noren/JournalEntry)
+    (:foreign-key :itonami-loop-noren/entityId))
 
-  (action :itonami-loop-noren/record-corpus-receipt
-    (:target :itonami-loop-noren/CorpusReceipt)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Record a single corpus read event with raw path, SHA-256 hash, and byte count."))
+  (cross-relation :itonami-loop-noren/itonamiLoopNorenToRepositoryAnchor
+    (:from :itonami-loop-noren/Area)
+    (:target-ontology "west-manifest.governance-core")
+    (:to :gov/RepositoryAnchor)
+    (:foreign-key :itonami-loop-noren/repositoryAnchorId))
 
-  (action :itonami-loop-noren/append-journal-entry
-    (:target :itonami-loop-noren/JournalEntry)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Append an immutable decision fact to the journal for the given date."))
-
-  (action :itonami-loop-noren/apply-suppression
-    (:target :itonami-loop-noren/Suppression)
-    (:execution-protocol :validate-only-then-execute)
-    (:authority :none-data-only)
-    (:meaning "Apply a permanent suppression to a storefront URL, preventing further outreach."))
+  (cross-relation :itonami-loop-noren/itonamiLoopNorenToCanonicalParent
+    (:from :itonami-loop-noren/Area)
+    (:target-ontology "itonami.oac.keisan.shushu")
+    (:to :oac/SekaiShushuDomain)
+    (:foreign-key :itonami-loop-noren/canonicalTargetId))
 
   (action :itonami-loop-noren/activate-area
     (:target :itonami-loop-noren/Area)
     (:execution-protocol :validate-only-then-execute)
     (:authority :none-data-only)
-    (:meaning "Enable or disable a geographic area in the discover walk sequence."))
+    (:meaning "Set an Area to active status so the discover loop begins walking it for prospects."))
+
+  (action :itonami-loop-noren/declare-prospect
+    (:target :itonami-loop-noren/Prospect)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Register a new prospect for evaluation by the noren governor, linking it to a source and area."))
+
+  (action :itonami-loop-noren/record-corpus-receipt
+    (:target :itonami-loop-noren/CorpusReceipt)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a single corpus read event with path, SHA-256 digest, and byte count."))
+
+  (action :itonami-loop-noren/append-journal-entry
+    (:target :itonami-loop-noren/JournalEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Append a new decision fact to the daily journal, linked to a prospect."))
+
+  (action :itonami-loop-noren/apply-suppression
+    (:target :itonami-loop-noren/Suppression)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Permanently suppress a prospect or source from further evaluation. Suppressions are never removed."))
 
 )

@@ -11,6 +11,12 @@ import { $osdkMetadata } from '../../OntologyMetadata.js';
 export namespace appendJournalEntry {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
     createdAt: {
       displayName: 'CreatedAt';
       multiplicity: false;
@@ -35,6 +41,12 @@ export namespace appendJournalEntry {
       nullable: false;
       type: 'string';
     };
+    entryDate: {
+      displayName: 'EntryDate';
+      multiplicity: false;
+      nullable: false;
+      type: 'timestamp';
+    };
     executionMode: {
       displayName: 'ExecutionMode';
       multiplicity: false;
@@ -47,23 +59,35 @@ export namespace appendJournalEntry {
       nullable: false;
       type: 'string';
     };
-    immutable: {
-      displayName: 'Immutable';
+    isFinal: {
+      displayName: 'IsFinal';
       multiplicity: false;
       nullable: true;
       type: 'boolean';
     };
-    journalDate: {
-      displayName: 'JournalDate';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    rationale: {
+      displayName: 'Rationale';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    targetRef: {
+      displayName: 'TargetRef';
       multiplicity: false;
       nullable: false;
       type: 'string';
-    };
-    recordedAt: {
-      displayName: 'RecordedAt';
-      multiplicity: false;
-      nullable: false;
-      type: 'timestamp';
     };
     updatedAt: {
       displayName: 'UpdatedAt';
@@ -80,9 +104,11 @@ export namespace appendJournalEntry {
   };
 
   /**
-   * Append an immutable decision fact to the journal for the given date.
+   * Append a new decision fact to the daily journal, linked to a prospect.
    */
   export interface Params {
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
     readonly decisionType: ActionParam.PrimitiveType<'string'>;
@@ -91,15 +117,21 @@ export namespace appendJournalEntry {
 
     readonly entityId: ActionParam.PrimitiveType<'string'>;
 
+    readonly entryDate: ActionParam.PrimitiveType<'timestamp'>;
+
     readonly executionMode: ActionParam.PrimitiveType<'string'>;
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly immutable?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly isFinal?: ActionParam.PrimitiveType<'boolean'> | null;
 
-    readonly journalDate: ActionParam.PrimitiveType<'string'>;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly recordedAt: ActionParam.PrimitiveType<'timestamp'>;
+    readonly rationale?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly targetRef: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
@@ -109,7 +141,7 @@ export namespace appendJournalEntry {
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Append an immutable decision fact to the journal for the given date.
+     * Append a new decision fact to the daily journal, linked to a prospect.
      */
     applyAction<OP extends ApplyActionOptions>(
       args: appendJournalEntry.Params,
@@ -124,29 +156,33 @@ export namespace appendJournalEntry {
 }
 
 /**
- * Append an immutable decision fact to the journal for the given date.
+ * Append a new decision fact to the daily journal, linked to a prospect.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"string">} decisionType
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} entityId
+ * @param {ActionParam.PrimitiveType<"timestamp">} entryDate
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [immutable]
- * @param {ActionParam.PrimitiveType<"string">} journalDate
- * @param {ActionParam.PrimitiveType<"timestamp">} recordedAt
+ * @param {ActionParam.PrimitiveType<"boolean">} [isFinal]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [rationale]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} targetRef
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
  */
 export interface appendJournalEntry extends ActionDefinition<appendJournalEntry.Signatures> {
   __DefinitionMetadata?: {
     apiName: 'appendJournalEntry';
-    description: 'Append an immutable decision fact to the journal for the given date.';
-    displayName: '決定事実追記';
+    description: 'Append a new decision fact to the daily journal, linked to a prospect.';
+    displayName: 'Append Journal Entry';
     modifiedEntities: {
       JournalEntry: {
         created: true;

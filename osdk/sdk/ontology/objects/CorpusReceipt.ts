@@ -1,7 +1,6 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { Prospect } from './Prospect.js';
 import type { JournalEntry } from './JournalEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
@@ -19,21 +18,23 @@ import type {
 export namespace CorpusReceipt {
   export type PropertyKeys =
     | 'byteCount'
-    | 'corpusDate'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
-    | 'fetchedAt'
     | 'governanceStatus'
+    | 'isVerified'
+    | 'ontologyVerificationState'
     | 'rawPath'
-    | 'sha256'
+    | 'receiptDate'
+    | 'repositoryAnchorId'
+    | 'sha256Digest'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly entries: JournalEntry.ObjectSet;
-    readonly prospect: $SingleLinkAccessor<Prospect>;
+    readonly journalEntries: JournalEntry.ObjectSet;
   }
 
   export interface Props {
@@ -46,9 +47,9 @@ export namespace CorpusReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'CorpusDate'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly corpusDate: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -76,15 +77,21 @@ export namespace CorpusReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'FetchedAt'
-     */
-    readonly fetchedAt: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'GovernanceStatus'
      */
     readonly governanceStatus: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'IsVerified'
+     */
+    readonly isVerified: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -94,9 +101,21 @@ export namespace CorpusReceipt {
     /**
      *   property status: active
      *
-     *   display name: 'Sha256'
+     *   display name: 'ReceiptDate'
      */
-    readonly sha256: $PropType['string'] | undefined;
+    readonly receiptDate: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'Sha256Digest'
+     */
+    readonly sha256Digest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -139,8 +158,8 @@ export interface CorpusReceipt extends $ObjectTypeDefinition {
     strictProps: CorpusReceipt.StrictProps;
     requiredProps: 'entityId';
     apiName: 'CorpusReceipt';
-    description: 'A single read event from the corpus pipeline, recording the raw text fetched along with its SHA-256 hash and byte count.';
-    displayName: '読み取り証憑';
+    description: 'A single read event from the corpus pipeline, recording the path, SHA-256 digest, and byte count of ingested content.';
+    displayName: 'Corpus Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -148,14 +167,13 @@ export interface CorpusReceipt extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      entries: $ObjectMetadata.Link<JournalEntry, true>;
-      prospect: $ObjectMetadata.Link<Prospect, false>;
+      journalEntries: $ObjectMetadata.Link<JournalEntry, true>;
     };
     pluralDisplayName: '';
     primaryKeyApiName: 'entityId';
@@ -170,9 +188,9 @@ export interface CorpusReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'CorpusDate'
+       *   display name: 'CanonicalTargetId'
        */
-      corpusDate: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -200,15 +218,21 @@ export interface CorpusReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'FetchedAt'
-       */
-      fetchedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'GovernanceStatus'
        */
       governanceStatus: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'IsVerified'
+       */
+      isVerified: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -218,9 +242,21 @@ export interface CorpusReceipt extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Sha256'
+       *   display name: 'ReceiptDate'
        */
-      sha256: $PropertyDef<'string', 'nullable', 'single'>;
+      receiptDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'Sha256Digest'
+       */
+      sha256Digest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *

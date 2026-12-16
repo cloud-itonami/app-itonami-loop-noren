@@ -17,15 +17,18 @@ import type {
 
 export namespace Suppression {
   export type PropertyKeys =
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'entityId'
     | 'executionMode'
     | 'governanceStatus'
-    | 'permanent'
+    | 'isPermanent'
+    | 'ontologyVerificationState'
     | 'reason'
+    | 'repositoryAnchorId'
     | 'suppressedAt'
-    | 'suppressedUrl'
+    | 'targetRef'
     | 'updatedAt'
     | 'validationDigest';
 
@@ -34,6 +37,12 @@ export namespace Suppression {
   }
 
   export interface Props {
+    /**
+     *   property status: active
+     *
+     *   display name: 'CanonicalTargetId'
+     */
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -67,9 +76,15 @@ export namespace Suppression {
     /**
      *   property status: active
      *
-     *   display name: 'Permanent'
+     *   display name: 'IsPermanent'
      */
-    readonly permanent: $PropType['boolean'] | undefined;
+    readonly isPermanent: $PropType['boolean'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'OntologyVerificationState'
+     */
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -79,15 +94,21 @@ export namespace Suppression {
     /**
      *   property status: active
      *
+     *   display name: 'RepositoryAnchorId'
+     */
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
      *   display name: 'SuppressedAt'
      */
     readonly suppressedAt: $PropType['timestamp'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SuppressedUrl'
+     *   display name: 'TargetRef'
      */
-    readonly suppressedUrl: $PropType['string'] | undefined;
+    readonly targetRef: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -130,8 +151,8 @@ export interface Suppression extends $ObjectTypeDefinition {
     strictProps: Suppression.StrictProps;
     requiredProps: 'entityId';
     apiName: 'Suppression';
-    description: 'A permanent suppression record preventing a specific operator or URL from receiving further outreach.';
-    displayName: '受信拒否';
+    description: 'A permanent suppression record preventing a prospect or source from being re-evaluated. Suppressions are never deleted.';
+    displayName: 'Suppression';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -139,10 +160,10 @@ export interface Suppression extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
       prospect: $ObjectMetadata.Link<Prospect, false>;
@@ -151,6 +172,12 @@ export interface Suppression extends $ObjectTypeDefinition {
     primaryKeyApiName: 'entityId';
     primaryKeyType: 'string';
     properties: {
+      /**
+       *   property status: active
+       *
+       *   display name: 'CanonicalTargetId'
+       */
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -184,9 +211,15 @@ export interface Suppression extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'Permanent'
+       *   display name: 'IsPermanent'
        */
-      permanent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      isPermanent: $PropertyDef<'boolean', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'OntologyVerificationState'
+       */
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -196,15 +229,21 @@ export interface Suppression extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
+       *   display name: 'RepositoryAnchorId'
+       */
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
        *   display name: 'SuppressedAt'
        */
       suppressedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SuppressedUrl'
+       *   display name: 'TargetRef'
        */
-      suppressedUrl: $PropertyDef<'string', 'nullable', 'single'>;
+      targetRef: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
